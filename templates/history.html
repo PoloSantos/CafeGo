@@ -1,0 +1,22 @@
+<h1>CafeGo</h1>
+
+<p>Welcome, {{ .User.Username }}!</p>
+
+<a href="/">Back to home page</a>
+
+{{ if .Transactions }}
+    {{ range .Transactions }}
+        <div style="margin-bottom: 20px;">
+            <h3>Transaction on {{ .CreatedAt }}</h3>
+            <ul>
+                {{ range .Items }}
+                    <li>{{ .ProductName }} — Quantity: {{ .Quantity }}</li>
+                {{ end }}
+            </ul>
+        </div>
+    {{ end }}
+{{ else }}
+    <p>No transactions yet.</p>
+{{ end }}
+
+
